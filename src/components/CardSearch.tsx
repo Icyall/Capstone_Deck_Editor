@@ -15,25 +15,24 @@ export default function CardSearch({ onAdd }: Props) {
   const [error, setError] = useState<string | null>(null)
 
   const q = query.trim()
-  const canSearch = q.length >= 2
+  const term = q.length >= 2 ? q : ''   // empty term = browse all cards
+  const browsing = term === ''
 
   useEffect(() => {
-    if (!canSearch) return
-
-    // Wait 300 ms after the user stops typing before calling the API
+    // Browse loads right away; typing waits 300 ms after the user stops
     const timer = setTimeout(() => {
       setLoading(true)
       setError(null)
-      searchCards(q, page)
+      searchCards(term, page)
         .then(setResults)
         .catch(err => setError(err.message))
         .finally(() => setLoading(false))
-    }, 300)
+    }, browsing ? 0 : 300)
     return () => clearTimeout(timer)
-  }, [q, page, canSearch])
+  }, [term, page, browsing])
 
-  // Hide old results when the search box is too short
-  const shown = canSearch ? results : []
+  // When browsing, only show cards that have a picture
+  const shown = browsing ? results.filter(c => c.image) : results
 
   return (
     <div>
@@ -44,19 +43,21 @@ export default function CardSearch({ onAdd }: Props) {
         onChange={e => { setQuery(e.target.value); setPage(1) }}
       />
 
-      {canSearch && loading && <p>Loading…</p>}
-      {canSearch && error && <p className="error">{error}</p>}
-      {canSearch && !loading && !error && shown.length === 0 && <p>No cards found.</p>}
+      <p>{browsing ? 'Browse all cards' : `Results for "${term}"`}</p>
+
+      {loading && <p>Loading…</p>}
+      {error && <p className="error">{error}</p>}
+      {!loading && !error && shown.length === 0 && <p>No cards found.</p>}
 
       <div className="card-grid">
         {shown.map(card => <CardTile key={card.id} card={card} onAdd={onAdd} />)}
       </div>
 
-      {shown.length > 0 && (
+      {results.length > 0 && (
         <div className="pager">
           <button disabled={page === 1} onClick={() => setPage(p => p - 1)}>← Prev</button>
           <span>Page {page}</span>
-          <button disabled={shown.length < PAGE_SIZE} onClick={() => setPage(p => p + 1)}>Next →</button>
+          <button disabled={results.length < PAGE_SIZE} onClick={() => setPage(p => p + 1)}>Next →</button>
         </div>
       )}
     </div>
