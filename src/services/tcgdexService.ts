@@ -11,7 +11,7 @@ export async function searchCards(name: string, page = 1): Promise<CardBrief[]> 
   return res.json()
 }
 
-// Remember cards we've already fetched
+// Remember cards we've already fetched so we don't ask twice
 const cache = new Map<string, CardFull>()
 
 export async function getCard(id: string): Promise<CardFull> {
