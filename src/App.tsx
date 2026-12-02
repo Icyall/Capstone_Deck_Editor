@@ -9,7 +9,7 @@ export default function App() {
   return (
     <>
       <nav className="nav">
-        <Link to="/">Search</Link>
+        <Link to="/" state={{ reset: Date.now() }}>Search</Link>
         <Link to="/decks">My Decks</Link>
       </nav>
       <main>
