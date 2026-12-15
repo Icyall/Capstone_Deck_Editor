@@ -4,7 +4,7 @@ import { countCards } from '../logic/validateDeck'
 import { imageUrl } from '../services/tcgdexService'
 
 const GROUPS = ['Pokemon', 'Trainer', 'Energy']
-
+// Page itself, each group, it filters the deck's cards, shows a total and images with counts.
 export default function DeckViewPage() {
   const { id } = useParams()
   const { decks } = useDecks()

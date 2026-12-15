@@ -9,6 +9,6 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
       <App /> 
-    </HashRouter> //Enables page nagivation using URLS 
-  </StrictMode>, //Help by running codes twice to catch bugs
+    </HashRouter> 
+  </StrictMode>, //Help by running codes twice to catch bugs, hashrouter enables page nagivation using URLS 
 )

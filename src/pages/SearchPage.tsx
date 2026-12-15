@@ -7,7 +7,7 @@ export default function SearchPage() {
   return (
     <>
       <h1>Card Search</h1>
-      <CardSearch key={location.key} /> // New key on every "Search" click = fresh search box
+      <CardSearch key={location.key} /> 
     </>
-  )
+  )// New key on every "Search" click = fresh search box
 }
