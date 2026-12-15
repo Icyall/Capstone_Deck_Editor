@@ -9,7 +9,7 @@ export interface CardBrief {
 // Full version returned by /cards/{id}
 export interface CardFull extends CardBrief {
   category: string          // "Pokemon" | "Trainer" | "Energy"
-  stage?: string            // "Basic", "Stage1", ...
+  stage?: string            // "Basic", "Stage1" 
   energyType?: string       // "Basic" | "Special"
   trainerType?: string
   hp?: number
