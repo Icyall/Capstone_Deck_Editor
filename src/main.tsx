@@ -4,10 +4,11 @@ import { HashRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
 
+//
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
-      <App />
-    </HashRouter>
-  </StrictMode>,
+      <App /> 
+    </HashRouter> //Enables page nagivation using URLS 
+  </StrictMode>, //Help by running codes twice to catch bugs
 )

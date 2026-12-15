@@ -5,7 +5,7 @@ interface Props {
   card: CardBrief
   onAdd?: (card: CardBrief) => void
 }
-
+//Shows one card, with image if available, name, and optional +Add button
 export default function CardTile({ card, onAdd }: Props) {
   const src = imageUrl(card.image)
   return (

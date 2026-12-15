@@ -1,4 +1,4 @@
-// Short version returned by search
+// Search results return: ID, localId, name, image
 export interface CardBrief {
   id: string
   localId: string
@@ -6,7 +6,7 @@ export interface CardBrief {
   image?: string
 }
 
-// Full version returned by /cards/{id}
+// Category, stage, energyType, trainerType, hp, types, rarity, regulationMark, legal, set
 export interface CardFull extends CardBrief {
   category: string          // "Pokemon" | "Trainer" | "Energy"
   stage?: string            // "Basic", "Stage1" 

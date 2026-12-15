@@ -9,7 +9,7 @@ function toSnapshot(c: CardFull): CardSnapshot {
     image: c.image, regulationMark: c.regulationMark, legal: c.legal,
   }
 }
-
+// Any page that calls useDecks() will the decks and functions to change them.
 export function useDecks() {
   const [decks, setDecks] = useState<Deck[]>(() => loadDecks())
 

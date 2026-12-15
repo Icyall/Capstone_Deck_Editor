@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDecks } from '../hooks/useDecks'
 import { countCards } from '../logic/validateDeck'
-
+//Page itself
 export default function MyDecksPage() {
   const { decks, createDeck, deleteDeck } = useDecks()
   const [name, setName] = useState('')
   const navigate = useNavigate()
-
+// Create a new deck and go to its editor page
   function handleCreate() {
     if (!name.trim()) return
     const deck = createDeck(name.trim())

@@ -6,7 +6,7 @@ import CardTile from './CardTile'
 interface Props {
   onAdd?: (card: CardBrief) => void
 }
-
+//Search box and results
 export default function CardSearch({ onAdd }: Props) {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
@@ -19,7 +19,7 @@ export default function CardSearch({ onAdd }: Props) {
   const browsing = term === ''
 
   useEffect(() => {
-    // Browse loads right away; typing waits 300 ms after the user stops
+    // Browse loads right away; typing waits after the user stops
     const timer = setTimeout(() => {
       setLoading(true)
       setError(null)
@@ -31,7 +31,7 @@ export default function CardSearch({ onAdd }: Props) {
     return () => clearTimeout(timer)
   }, [term, page, browsing])
 
-  // When browsing, only show cards that have a picture
+  // When browsing, show cards that have a picture
   const shown = browsing ? results.filter(c => c.image) : results
 
   return (
